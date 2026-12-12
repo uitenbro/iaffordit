@@ -930,6 +930,12 @@ function showEditTransactionForm(key, action, accountKey = null) {
       ignoreBudget.checked = true;
   }
 
+  freq.onchange = function() {
+      if (freq.value == 'one') {
+          ignoreBudget.checked = true;
+      }
+  };
+
   li.appendChild(ignoreBudget);
   form.appendChild(li);
 

@@ -177,11 +177,6 @@ function updateTransaction(key, action, pushToGoogle = true) {
       if (document.editTransaction.ignoreBudget) {
         ignoreBudget = document.editTransaction.ignoreBudget.checked;
       }
-      // If freq is one, ignore budget by default if not specified
-      if (!document.editTransaction.ignoreBudget && freq == "one") {
-        ignoreBudget = true;
-      }
-
       if (action == "all") {
           // Update all the data associated with this key with the given information
           updateExistingTransaction(key, action, name, date, freq, type, amount, tags, priority, ignoreBudget);
@@ -189,8 +184,7 @@ function updateTransaction(key, action, pushToGoogle = true) {
       else if (action == "one") {
           // Increment this key to a future transactions and write this data as a new transaction key
           incrementTransaction(key);
-          // For one-off, use priority but likely ignore budget
-          createNewTransaction(name, date, "one", type, amount, tags, priority, true);
+          createNewTransaction(name, date, "one", type, amount, tags, priority, ignoreBudget);
       }
       else if (action == "new") {
           // Write this data as a new transaction key
@@ -453,7 +447,7 @@ function calculateWeeklyBudget(amount, freq, type) {
         case "qtr": freqFactor = 4/52; break; // E6*(4/52)
         case "san": freqFactor = 2/52; break; // E6*(2/52)
         case "anl": freqFactor = 1/52; break; // E6/52
-        case "one": freqFactor = 0; break;
+        case "one": freqFactor = 1/52; break;
         default: freqFactor = 0;
     }
 
